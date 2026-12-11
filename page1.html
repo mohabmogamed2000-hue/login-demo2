@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <link rel="stylesheet" href="style1.css" />
+    <link rel="shortcut icon" href="images.jpg" type="image/jpeg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الاشتراك في فيسبوك</title>
+  </head>
+  <body>
+    <section class="header">
+      <h2>بدء استخدام فيسبوك باستخدام حساب Meta</h2>
+      <p>
+        يتيح لك حساب Meta الوصول إلى العديد من تقنيات Meta، مثل فيسبوك، بسهولة
+        وأمان.
+      </p>
+      <p>جميع الحقول مطلوبة ما لم يتم تحديدها على أنها اختيارية.</p>
+    </section>
+
+    <form id="signupForm" action="#" method="post">
+      <section class="main">
+        <div class="name">
+          <label for="firstname">الاسم</label>
+          <input
+            autofocus
+            required
+            minlength="2"
+            maxlength="15"
+            name="firstname"
+            id="firstname"
+            type="text"
+            placeholder="الاسم الأول"
+            autocomplete="given-name"
+          />
+          <input
+            required
+            minlength="2"
+            maxlength="15"
+            name="lastname"
+            id="lastname"
+            type="text"
+            placeholder="اسم العائلة"
+            autocomplete="family-name"
+          />
+        </div>
+
+        <div class="date">
+          <label for="day">تاريخ الميلاد:</label>
+          <select name="day" id="day" required>
+            <option value="">اليوم</option>
+          </select>
+          <select name="month" id="month" required>
+            <option value="">الشهر</option>
+          </select>
+          <select name="year" id="year" required>
+            <option value="">السنة</option>
+          </select>
+        </div>
+
+        <div class="gender">
+          <label for="gender">الجنس:</label>
+          <select name="gender" id="gender" required>
+            <option value="" disabled selected>اختر الجنس</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </div>
+
+        <div class="email">
+          <label for="email">البريد الإلكتروني:</label>
+          <input
+            id="email"
+            required
+            placeholder="البريد الإلكتروني"
+            name="email"
+            type="email"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="a1">
+          <p>
+            قد تتلقى منّا إشعارات.
+            <a
+              href="https://www.facebook.com/help/297947214257999/?helpref=uf_share"
+              target="_blank"
+              rel="noopener noreferrer"
+              >تعرف على سبب مطالبتك بإدخال معلومات الاتصال الخاصة بك</a
+            >
+          </p>
+        </div>
+
+        <div class="password">
+          <label for="password">كلمة السر</label>
+          <input
+            placeholder="كلمة السر (8 أحرف على الأقل)"
+            required
+            minlength="8"
+            id="password"
+            type="password"
+            name="password"
+            autocomplete="new-password"
+          />
+        </div>
+      </section>
+
+      <section class="footer">
+        <p>
+          ربما حمَّل الأشخاص الذين يستخدمون خدمتنا معلومات الاتصال الخاصة بك إلى
+          Facebook <br />
+          <a
+            href="https://www.facebook.com/help/637205020878504"
+            target="_blank"
+            rel="noopener noreferrer"
+            >تعرف على المزيد</a
+          >
+        </p>
+        <p>
+          بالضغط على "إرسال"، فإنك توافق على إنشاء حساب و
+          <a
+            href="https://www.facebook.com/terms.php"
+            target="_blank"
+            rel="noopener noreferrer"
+            >الشروط</a
+          >
+          و
+          <a
+            href="https://www.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >سياسة الخصوصية</a
+          >
+          و
+          <a
+            href="https://www.facebook.com/privacy/policies/cookies/?entry_point=cookie_policy_redirect&entry=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >سياسة <br />ملفات تعريف الارتباط</a
+          >
+          المتبعة لدى فيسبوك
+        </p>
+        <p>
+          تشرح
+          <a
+            href="https://www.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >سياسة الخصوصية</a
+          >
+          طرق استخدامنا للمعلومات التي نجمعها أثناء إنشائك لحساب ما.
+        </p>
+        <p>
+          على سبيل المثال، نستخدم هذه المعلومات لتقديم منتجاتنا وتحسينها وإضفاء
+          طابع شخصي<br />عليها، بما في ذلك الإعلانات.
+        </p>
+
+        <div id="formMessage" class="form-message"></div>
+
+        <div class="but1">
+          <button type="submit" name="action" value="signup">إرسال</button>
+        </div>
+        <div class="but2">
+          <button type="button" onclick="window.location.href = 'index.html'">
+            لدي حساب بالفعل
+          </button>
+        </div>
+      </section>
+    </form>
+
+    <script src="jave.js"></script>
+  </body>
+</html>

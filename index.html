@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <link rel="shortcut icon" href="images.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="style2.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول إلى فيسبوك</title>
+  </head>
+  <body>
+    <main class="page">
+      <form id="loginForm" class="login-form" action="#" method="post">
+        <header class="header">
+          <h2>تسجيل الدخول إلى فيسبوك</h2>
+        </header>
+
+        <div class="main">
+          <div class="email">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autofocus
+              autocomplete="email"
+              placeholder="البريد الإلكتروني"
+            />
+          </div>
+
+          <div class="password">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+              placeholder="كلمة السر"
+            />
+          </div>
+
+          <div id="formMessage" class="form-message"></div>
+
+          <div class="but1">
+            <button type="submit" name="action" value="signin">
+              تسجيل الدخول
+            </button>
+          </div>
+
+          <div class="but2">
+            <a href="page3.html">هل نسيت كلمة السر؟</a>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <a href="page1.html" class="create-account-btn">إنشاء حساب جديد</a>
+        </footer>
+      </form>
+    </main>
+
+    <script src="jave.js"></script>
+  </body>
+</html>
