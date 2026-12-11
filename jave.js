@@ -1,3 +1,26 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function saveSubmission(collectionName, data) {
+  const docRef = await addDoc(collection(db, collectionName), {
+    ...data,
+    createdAt: new Date().toISOString()
+  });
+  return docRef.id;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   // ==========================================
   // 1. كود تعبئة وتحديث تاريخ الميلاد (لصفحة page1.html)
