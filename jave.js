@@ -1,25 +1,62 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
+import { db } from "./firebase.js";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+import {
+  collection,
+  addDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-async function saveSubmission(collectionName, data) {
-  const docRef = await addDoc(collection(db, collectionName), {
-    ...data,
-    createdAt: new Date().toISOString()
-  });
-  return docRef.id;
+const usersRef = collection(db, "users");
+
+const saveBtn = document.getElementById("saveBtn");
+
+saveBtn.addEventListener("click", async () => {
+  const username = document.getElementById("username").value.trim();
+
+  if (!username) {
+    alert("اكتب اسمك الأول");
+    return;
+  }
+
+  try {
+    await addDoc(usersRef, {
+      name: username,
+      createdAt: new Date()
+    });
+
+    alert("تم حفظ البيانات بنجاح!");
+
+    document.getElementById("username").value = "";
+
+    loadUsers();
+
+  } catch (error) {
+    console.error(error);
+    alert("حصل خطأ أثناء حفظ البيانات");
+  }
+});
+
+async function loadUsers() {
+  try {
+    const snapshot = await getDocs(usersRef);
+
+    const list = document.getElementById("usersList");
+    list.innerHTML = "";
+
+    snapshot.forEach((doc) => {
+      const li = document.createElement("li");
+      li.textContent = doc.data().name;
+      list.appendChild(li);
+    });
+
+  } catch (error) {
+    console.error("Error loading users:", error);
+  }
 }
+
+loadUsers();
+
 
 document.addEventListener("DOMContentLoaded", function () {
   // ==========================================
